@@ -1,7 +1,7 @@
 import React from "react";
 import ExpCard from './../Components/ExperiencCard.jsx';
+import GitHubActivity from './../Components/GithubActivity.jsx';
 import awsLogo from './../assets/aws-logo.webp';
-import { GitHubCalendar } from 'react-github-calendar';
 
 const expCards = [
   {
@@ -144,12 +144,10 @@ const About = () => {
               </div>
               <div className="px-4 pb-4 overflow-x-auto">
                 <div className="w-full min-w-0">
-                  <GitHubCalendar
+                  <GitHubActivity
                     username="NareshXcodes"
-                    colorScheme="dark"
-                    fontSize={12}
-                    blockSize={11}
-                    blockMargin={4}
+                    showMonths
+                    style={{ width: "100%" }}
                   />
                 </div>
               </div>
