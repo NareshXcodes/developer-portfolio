@@ -11,7 +11,7 @@ const Skill = lazy(() => import('./Pages/Skill.jsx'))
 const Project = lazy(() => import('./Pages/Project.jsx'))
 const Contact = lazy(() => import('./Pages/Contact.jsx'))
 
-const SKILLS = ["cpp","py","java","git","github","js","react","tailwind","postgres","nodejs","supabase","aws" , "fastapi","docker","sqlalchemy","pydantic","sqlite"]
+const SKILLS = ["cpp","py","java","git","github","githubActions","js","react","tailwind","postgres","redis","nodejs","supabase","aws","fastapi","docker","sqlalchemy","prisma","sqlite"]
 
 // Minimal fallback that matches the dark background — prevents layout shift
 const SectionFallback = () => (

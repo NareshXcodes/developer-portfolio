@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import StackIcon from "tech-stack-icons";
 
 const CATEGORIES = [
   {
@@ -35,41 +36,49 @@ const CATEGORIES = [
 ];
 
 const ICON_MAP = {
-  cpp:        { icon: "cpp",        title: "programming_languages" },
-  py:         { icon: "python",     title: "programming_languages" },
-  java:       { icon: "java",       title: "programming_languages" },
-  git:        { icon: "git",        title: "Cloud & Tools" },
-  github:     { icon: "github",     title: "Cloud & Tools" },
-  docker:     { icon: "docker",     title: "Cloud & Tools" },
-  js:         { icon: "javascript", title: "frontend" },
-  react:      { icon: "react",      title: "frontend" },
-  tailwind:   { icon: "tailwind",   title: "frontend" },
-  supabase:   { icon: "supabase",   title: "database" },
-  postgres:   { icon: "postgresql", title: "database" },
-  sqlite:     { icon: "sqlite",     title: "database" },
-  nodejs:     { icon: "nodejs",     title: "backend" },
-  aws:        { icon: "aws",        title: "Cloud & Tools" },
-  fastapi:    { icon: "fastapi",    title: "backend" },
-  pydantic:   { icon: "pydantic",   title: "backend" },
-  sqlalchemy: { icon: "sqlalchemy", title: "backend" },
+  cpp:        { icon: "c++",        label: "cpp",        title: "programming_languages" },
+  py:         { icon: "python",     label: "python",     title: "programming_languages" },
+  java:       { icon: "java",       label: "java",       title: "programming_languages" },
+  git:        { icon: "git",        label: "git",        title: "Cloud & Tools" },
+  github:     { icon: "github",     label: "github",     title: "Cloud & Tools" },
+  githubActions:     { icon: "github-actions",     label: "github-actions",     title: "Cloud & Tools" },
+  docker:     { icon: "docker",     label: "docker",     title: "Cloud & Tools" },
+  js:         { icon: "js",         label: "javascript", title: "frontend" },
+  react:      { icon: "react",      label: "react",      title: "frontend" },
+  tailwind:   { icon: "tailwindcss", label: "tailwind",   title: "frontend" },
+  supabase:   { icon: "supabase",   label: "supabase",   title: "database" },
+  postgres:   { icon: "postgresql", label: "postgresql", title: "database" },
+  redis:      { icon: "redis",      label: "redis",      title: "database" },
+  sqlite:     { icon: "sqlite",     label: "sqlite",     title: "database" },
+  nodejs:     { icon: "nodejs",     label: "nodejs",     title: "backend" },
+  aws:        { icon: "aws",        label: "aws",        title: "Cloud & Tools" },
+  fastapi:    { icon: "fastapi",    label: "fastapi",    title: "backend" },
+  sqlalchemy: { icon: "sqlalchemy", label: "sqlalchemy", title: "backend" },
+  prisma:     { icon: "prisma",     label: "prisma",     title: "backend" },
 };
-
-const ICON_THEME = "dark";
 
 const Skill = ({ skills }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = useReducedMotion();
 
+  const allIcons = useMemo(
+    () => skills.map((skill) => ICON_MAP[skill]).filter(Boolean),
+    [skills],
+  );
+
   const groupedSkills = useMemo(() => {
-    const logos = skills.map((s) => ICON_MAP[s]).filter(Boolean);
     return CATEGORIES.reduce((acc, cat) => {
-      acc[cat.id] = logos.filter((s) => s.title === cat.id);
+      acc[cat.id] = allIcons.filter((icon) => icon.title === cat.id);
       return acc;
     }, {});
-  }, [skills]);
+  }, [allIcons]);
 
   const active = CATEGORIES[activeIndex];
   const icons = groupedSkills[active.id] ?? [];
+  const marqueeRows = [
+    allIcons.filter((_, index) => index % 2 === 0),
+    allIcons.filter((_, index) => index % 2 === 1),
+  ];
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-[#0a0a0a] via-[#0f0f0f] to-[#0a0a0a] border-t border-white/5 flex flex-col items-center justify-center py-20 px-6">
@@ -84,7 +93,7 @@ const Skill = ({ skills }) => {
       </div>
 
       {/* ── Bento Container ── */}
-      <div className="w-full max-w-6xl">
+      <div className="hidden md:block w-full max-w-6xl">
 
         {/* Tab bar */}
         <div className="flex flex-wrap gap-2 justify-center mb-8">
@@ -170,7 +179,7 @@ const Skill = ({ skills }) => {
                   ) : (
                     icons.map((item, i) => (
                       <motion.div
-                        key={item.icon}
+                        key={item.label}
                         initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{
@@ -179,20 +188,13 @@ const Skill = ({ skills }) => {
                         }}
                         className="flex flex-col items-center justify-center gap-2 w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/18 transition-all duration-200 group cursor-default"
                       >
-                        <img
-                          src={`https://skillicons.dev/icons?i=${item.icon}&theme=${ICON_THEME}`}
-                          alt={item.icon}
-                          width={36}
-                          height={36}
-                          loading="lazy"
-                          decoding="async"
+                        <StackIcon
+                          name={item.icon}
+                          variant="dark"
                           className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-sm group-hover:scale-110 transition-transform duration-200"
-                          onError={(event) => {
-                            event.currentTarget.style.display = "none";
-                          }}
                         />
                         <span className="SecondaryFont text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-gray-500 group-hover:text-gray-300 transition-colors duration-200 text-center leading-none px-1">
-                          {item.icon.replace(/-/g, " ")}
+                          {item.label.replace(/-/g, " ")}
                         </span>
                       </motion.div>
                     ))
@@ -217,8 +219,55 @@ const Skill = ({ skills }) => {
             />
           ))}
         </div>
-
       </div>
+
+      <div className="md:hidden relative w-full max-w-6xl overflow-hidden py-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0a0a0a] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0a0a0a] to-transparent"
+        />
+        <ul className="sr-only" aria-label="Technologies I work with">
+          {allIcons.map((item) => (
+            <li key={item.label}>{item.label.replace(/-/g, " ")}</li>
+          ))}
+        </ul>
+        <div className="space-y-6">
+          {marqueeRows.map((row, rowIndex) => (
+            <div
+              key={rowIndex}
+              className="mobile-marquee__row overflow-hidden"
+              aria-hidden="true"
+            >
+              <div
+                className={`flex w-max items-center gap-8 pr-8 ${
+                  rowIndex === 0
+                    ? "animate-marquee-left"
+                    : "animate-marquee-right"
+                }`}
+              >
+                {[...row, ...row].map((item, index) => (
+                  <div
+                    key={`${item.label}-${index}`}
+                    data-marquee-copy={index >= row.length ? "true" : undefined}
+                    className="shrink-0"
+                  >
+                    <StackIcon
+                      name={item.icon}
+                      variant="dark"
+                      className="h-10 w-10"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </div>
   );
 };

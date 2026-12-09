@@ -1,8 +1,40 @@
 import React from 'react'
 import { FaGithub, FaExternalLinkAlt, FaStar, FaCodeBranch } from 'react-icons/fa'
+import StackIcon from 'tech-stack-icons'
 import Folder from './Folder'
 
 const ACCENT_PALETTE = ['#ff8660', '#9a33ff', '#5badff']
+
+const TECH_ICON_MAP = {
+  aws: 'aws',
+  'c++': 'c++',
+  cpp: 'c++',
+  docker: 'docker',
+  fastapi: 'fastapi',
+  git: 'git',
+  'github-actions': 'github-actions',
+  java: 'java',
+  javascript: 'js',
+  js: 'js',
+  'next.js': 'nextjs2',
+  nextjs: 'nextjs2',
+  nodejs: 'nodejs',
+  'node.js': 'nodejs',
+  postgres: 'postgresql',
+  postgresql: 'postgresql',
+  prisma: 'prisma',
+  python: 'python',
+  react: 'react',
+  reactjs: 'react',
+  redis: 'redis',
+  sqlite: 'sqlite',
+  supabase: 'supabase',
+  tailwind: 'tailwindcss',
+  tailwindcss: 'tailwindcss',
+  ts: 'typescript',
+  typescript: 'typescript',
+  vite: 'vitejs',
+}
 
 const ProjectCard = ({
   title,
@@ -13,11 +45,107 @@ const ProjectCard = ({
   stars = 0,
   forks = 0,
   index = 0,
+  compact = false,
 }) => {
   const accentColor = ACCENT_PALETTE[index % ACCENT_PALETTE.length]
   const indexBadge = String(index + 1).padStart(2, '0')
   const primaryTech = technologies[0] || 'Project'
   const tabLabel = `${indexBadge} · ${primaryTech}`
+  const techIcons = technologies
+    .map(technology => ({
+      label: technology,
+      icon: TECH_ICON_MAP[technology.trim().toLowerCase()],
+    }))
+    .filter(technology => technology.icon)
+    .filter((technology, index, list) =>
+      list.findIndex(item => item.icon === technology.icon) === index
+    )
+
+  if (compact) {
+    return (
+      <article className="w-[82vw] max-w-[350px] shrink-0 snap-center">
+        <div className="flex min-h-[285px] flex-col rounded-2xl border border-white/10 bg-[#0d1424]/95 p-5 shadow-[0_12px_36px_rgba(0,0,0,0.28)]">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span className="font-sans rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-gray-300">
+              {primaryTech}
+            </span>
+            <span className="font-sans text-[10px] tracking-wider text-gray-500">
+              {indexBadge}
+            </span>
+          </div>
+
+          <h3 className="PrimaryFont text-lg font-bold leading-snug text-white">
+            <a
+              href={repoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm transition-colors hover:text-[#ff9c7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+            >
+              {title}
+            </a>
+          </h3>
+          <p className="font-sans mt-2 line-clamp-3 text-[13px] leading-relaxed text-gray-300">
+            {description}
+          </p>
+
+          {techIcons.length > 0 && (
+            <div
+              role="list"
+              aria-label="Project technologies"
+              className="mt-4 flex min-h-8 items-center gap-3 overflow-hidden border-t border-white/10 pt-3"
+            >
+              {techIcons.slice(0, 6).map(({ label, icon }) => (
+                <span
+                  key={icon}
+                  role="listitem"
+                  aria-label={label}
+                  title={label}
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center"
+                >
+                  <StackIcon name={icon} variant="dark" className="h-6 w-6" />
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="font-sans mt-auto flex items-center justify-between gap-3 pt-4 text-xs">
+            <div className="flex items-center gap-3 text-gray-300 tabular-nums">
+              <span className="inline-flex items-center gap-1.5">
+                <FaStar size={12} className="text-amber-400/90" aria-hidden="true" />
+                {stars ?? 0}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaCodeBranch size={12} className="text-sky-400/90" aria-hidden="true" />
+                {forks ?? 0}
+              </span>
+            </div>
+            <div className="flex items-center gap-4">
+              {liveLink && (
+                <a
+                  href={liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live demo for ${title}`}
+                  className="font-semibold text-gray-200 transition-colors hover:text-[#ff8660] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+                >
+                  Demo
+                </a>
+              )}
+              <a
+                href={repoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${title} repository`}
+                className="font-semibold text-gray-200 transition-colors hover:text-[#ff8660] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+              >
+                GitHub →
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    )
+  }
 
   return (
     <article className="w-full min-w-0">
@@ -77,15 +205,25 @@ const ProjectCard = ({
 
         {/* Bottom: Single-Row Tech Stack Badges + Stats & Repo CTA */}
         <div className="mt-auto flex flex-col gap-2.5 pt-2">
-          {technologies.length > 0 && (
-            <div className="flex items-center gap-1.5 overflow-hidden">
-              {technologies.slice(0, 3).map((tech, i) => (
+          {techIcons.length > 0 && (
+            <div
+              role="list"
+              aria-label="Project technologies"
+              className="flex min-h-7 items-center gap-3 overflow-hidden"
+            >
+              {techIcons.slice(0, 6).map(({ label, icon }) => (
                 <span
-                  key={`${tech}-${i}`}
-                  title={tech}
-                  className="font-sans max-w-[170px] shrink-0 truncate rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-medium text-gray-200 transition-colors duration-200 group-hover:border-white/20"
+                  key={icon}
+                  role="listitem"
+                  aria-label={label}
+                  title={label}
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center"
                 >
-                  {tech}
+                  <StackIcon
+                    name={icon}
+                    variant="dark"
+                    className="h-6 w-6"
+                  />
                 </span>
               ))}
             </div>

@@ -77,7 +77,7 @@ const Project = () => {
               description: repo.description || fallback?.description || 'No description available.',
               repoLink: repo.html_url,
               liveLink: repo.homepage || '',
-              technologies: [repo.language, ...(repo.topics || []).slice(0, 2)].filter(Boolean),
+              technologies: [repo.language, ...(repo.topics || [])].filter(Boolean),
               stars: repo.stargazers_count,
               forks: repo.forks_count,
             }]
@@ -145,7 +145,28 @@ const Project = () => {
 
         {/* Responsive 4:3 Project Folder Grid */}
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 xl:grid-cols-3 xl:gap-8">
+          <div
+            role="region"
+            aria-label="Featured projects"
+            className="project-carousel hide-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-4 pb-4 touch-pan-x overscroll-x-contain md:hidden"
+          >
+            {projects.map((project, idx) => (
+              <ProjectCard
+                key={project.name || idx}
+                compact
+                index={idx}
+                title={project.title}
+                description={project.description}
+                repoLink={project.repoLink}
+                liveLink={project.liveLink}
+                technologies={project.technologies}
+                stars={project.stars}
+                forks={project.forks}
+              />
+            ))}
+          </div>
+
+          <div className="hidden grid-cols-1 gap-6 md:grid md:grid-cols-2 md:gap-7 xl:grid-cols-3 xl:gap-8">
             {projects.map((project, idx) => (
               <ProjectCard
                 key={project.name || idx}
